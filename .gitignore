@@ -1,0 +1,11 @@
+# Local runtime overrides (never commit personal emails, keys, or cloud folder IDs)
+config.json
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+
+# Temporary FFmpeg working directories & user publish exports
+projects/*/exports/_tmp_clips/
+_publish_queue/*/
+!_publish_queue/.gitkeep

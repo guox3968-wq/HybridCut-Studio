@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-12-28T13:11:16.827Z",
+  "projectId": "neon_rain_reversal_demo",
+  "durationSec": 15.04,
+  "sizeMB": 6.34,
+  "streams": [
+    {
+      "codec_name": "h264",
+      "codec_type": "video",
+      "width": 1080,
+      "height": 1920,
+      "pix_fmt": "yuv420p",
+      "r_frame_rate": "24/1"
+    },
+    {
+      "codec_name": "aac",
+      "codec_type": "audio",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0"
+    }
+  ],
+  "loudness": "I:         -70.0 LUFS",
+  "blackDetectCount": 0,
+  "freezeDetectCount": 1,
+  "blackEvents": [],
+  "freezeEvents": [
+    "freeze_start: 13.583333"
+  ],
+  "outputs": {
+    "masterVideo": "projects/neon_rain_reversal_demo/exports/neon_rain_reversal_demo_1080p.mp4",
+    "cleanMaster": "projects/neon_rain_reversal_demo/exports/neon_rain_reversal_demo_clean.mp4",
+    "mobilePreview": "projects/neon_rain_reversal_demo/exports/neon_rain_reversal_demo_mobile.mp4",
+    "subtitlesAss": "projects/neon_rain_reversal_demo/exports/neon_rain_reversal_demo_subtitles.ass",
+    "qaSheet": "projects/neon_rain_reversal_demo/exports/neon_rain_reversal_demo_qa_sheet.jpg"
+  }
+}

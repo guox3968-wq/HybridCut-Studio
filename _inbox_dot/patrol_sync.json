@@ -1,0 +1,29 @@
+{
+  "syncedAt": "2026-12-28T12:00:00Z",
+  "records": [
+    {
+      "patrolTime": "2026-12-28 11:30",
+      "category": "悬疑反转 / 30秒竖屏短剧",
+      "topic": "雨夜霓虹咖啡馆：杯底字条倒计时15秒",
+      "rank": "4",
+      "heat": "918.4",
+      "likes": "84,200",
+      "shares": "19,400",
+      "analysis": "前3秒特写拿开咖啡杯露出『别回头，窗外第3个人在拍你』强钩子；中段用低成本角色近景对白拉满悬念；第22秒用单镜S级推拉反转揭晓窗外倒影正是5分钟后的自己。全片仅需2镜云端S级，省下75%算力成本。",
+      "prompt": "Vertical 9:16 cinematic close-up in a rain-streaked neon cafe window at night, young East Asian female investigator lifting a ceramic coffee cup to reveal a handwritten warning note underneath, cold cyan streetlights contrasting warm tungsten rim light.",
+      "status": "黄金省额度样板 · 可一键立项"
+    },
+    {
+      "patrolTime": "2026-12-28 10:15",
+      "category": "科幻脑洞 / 高完播钩子",
+      "topic": "电梯停在负19层，门外站着刚给我打电话的人",
+      "rank": "11",
+      "heat": "645.2",
+      "likes": "51,900",
+      "shares": "12,100",
+      "analysis": "密闭空间极易保持场景一致性：S01电梯门缓缓滑开（S级 Veo Fast 20额度），S02-S04正反打惊愕台词（A级 Colab 对口型零云额度），S05手机屏幕定格微推（B级本地 Ken Burns 零额度）。",
+      "prompt": "Vertical 9:16 suspense thriller shot from inside a brushed-steel elevator as doors slide open onto a foggy concrete floor -19, harsh overhead fluorescent flicker, lone silhouette holding a glowing smartphone.",
+      "status": "可一键立项"
+    }
+  ]
+}

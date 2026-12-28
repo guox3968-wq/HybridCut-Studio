@@ -1,0 +1,34 @@
+{
+  "studioName": "HybridCut Studio",
+  "version": "1.2.0",
+  "host": "0.0.0.0",
+  "port": 3777,
+  "googleDriveLocalRoot": "",
+  "googleDriveHubSubdir": "AIGC_Hub",
+  "googleCloud": {
+    "patrolSpreadsheetUrl": "",
+    "keyframesFolderUrl": "",
+    "colabNotebookUrl": ""
+  },
+  "comfyui": {
+    "installDir": "",
+    "url": "http://127.0.0.1:8188",
+    "checkpoint": "RealVisXL_V5.0_Lightning_fp16.safetensors",
+    "upscaleModel": "RealESRGAN_x2.pth"
+  },
+  "flowProBudget": {
+    "monthlyCredits": 1000,
+    "creditsPerFastClip": 20,
+    "creditsPerQualityClip": 100,
+    "defaultMode": "fast",
+    "recommendedMaxSShotsPerEpisode": 3
+  },
+  "videoDefaults": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "crf": 18,
+    "audioBitrate": "224k",
+    "audioSampleRate": 48000
+  }
+}

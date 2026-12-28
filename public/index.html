@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HybridCut Studio · 混合算力 AIGC 竖屏短剧制片台</title>
+  <link rel="stylesheet" href="/styles.css?v=120" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">HC</div>
+        <div>
+          <h1 id="studio-title">HybridCut Studio · 混合算力短剧制片台</h1>
+          <p class="subtitle" id="hardware-line">Zero-Dependency Hybrid-Compute 9:16 AI Short-Drama Hub</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <select id="project-select" class="select-input" title="切换短剧工程 / Switch Episode"></select>
+        <button class="btn btn-primary" id="btn-new-project">+ 新建短剧 / New</button>
+        <button class="btn btn-ghost" id="btn-refresh-status">刷新 / Sync</button>
+        <button class="btn btn-ghost" id="btn-open-settings">预算与算力配置</button>
+        <a class="btn btn-ghost" href="https://github.com/guox3968-wq/HybridCut-Studio" target="_blank">★ GitHub</a>
+      </div>
+    </header>
+
+    <!-- 6-Module Live Status Strip -->
+    <section class="module-strip" id="module-strip"></section>
+
+    <!-- Main Navigation Tabs -->
+    <nav class="nav-tabs">
+      <button class="tab-btn" data-tab="patrol">选题巡查台账 (Trend Inbox)</button>
+      <button class="tab-btn active" data-tab="storyboard">S/A/B 分镜算力路由 (Storyboard)</button>
+      <button class="tab-btn" data-tab="characters">角色资产圣经 (Character Bible)</button>
+      <button class="tab-btn" data-tab="deliver">FFmpeg 合片与自动质检 (QA &amp; Deliver)</button>
+      <button class="tab-btn" data-tab="playbooks">多端 Agent 协同指令 (Playbooks)</button>
+    </nav>
+
+    <!-- Global Result Banner -->
+    <div id="action-banner" class="banner hidden"></div>
+
+    <!-- Tab 0: Patrol Tracker -->
+    <section id="tab-patrol" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>爆款短剧选题与视觉重构台账 (Trend Patrol Inbox)</h2>
+          <p class="muted" id="patrol-meta">加载选题台账...</p>
+        </div>
+        <div class="action-group">
+          <a id="link-patrol-sheet" class="btn btn-ghost" href="#" target="_blank">打开云端台账表格</a>
+          <a id="link-patrol-folder" class="btn btn-ghost" href="#" target="_blank">打开关键帧云盘库</a>
+        </div>
+      </div>
+      <div id="patrol-cards" class="patrol-grid"></div>
+    </section>
+
+    <!-- Tab 1: Storyboard & Routing -->
+    <section id="tab-storyboard" class="tab-panel active">
+      <div class="kpi-grid">
+        <div class="kpi-card accent-flow">
+          <div class="kpi-label">S-Tier · 云端旗舰视频 (Veo / Seedance / Kling)</div>
+          <div class="kpi-value" id="kpi-flow-count">0 镜</div>
+          <div class="kpi-sub" id="kpi-flow-credits">预计消耗 0 / 1000 月度额度</div>
+          <div class="progress-track"><div class="progress-bar flow" id="bar-flow-credits" style="width:0%"></div></div>
+        </div>
+        <div class="kpi-card accent-colab">
+          <div class="kpi-label">A-Tier · 云端免费/低价 GPU (Colab / Open I2V)</div>
+          <div class="kpi-value" id="kpi-colab-count">0 镜</div>
+          <div class="kpi-sub">情绪配音 TTS / 精准对口型 / 开源视频（零旗舰额度）</div>
+        </div>
+        <div class="kpi-card accent-local">
+          <div class="kpi-label">B-Tier · 本机显卡 (Local ComfyUI + Ken Burns)</div>
+          <div class="kpi-value" id="kpi-local-count">0 镜</div>
+          <div class="kpi-sub">IP-Adapter 锁脸生图 / RealESRGAN 超分 / 动态推拉运镜</div>
+        </div>
+        <div class="kpi-card accent-pass">
+          <div class="kpi-label">全集质检通过率 (Episode QA Progress)</div>
+          <div class="kpi-value" id="kpi-progress">0 / 0</div>
+          <div class="kpi-sub" id="kpi-duration">总时长 0 秒 · 9:16 竖屏 BT.709</div>
+          <div class="progress-track"><div class="progress-bar pass" id="bar-progress" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <div class="action-group">
+          <button class="btn btn-flow" id="btn-export-flow">1. 导出 S级云端提交包</button>
+          <button class="btn btn-colab" id="btn-export-colab">2. 导出 A级 Colab 任务包</button>
+          <button class="btn btn-local" id="btn-assemble">3. 本地 FFmpeg 一键合片 + 质检</button>
+          <button class="btn btn-muse" id="btn-export-muse">4. 生成待发审片交接包</button>
+        </div>
+        <div class="action-group">
+          <button class="btn btn-ghost" id="btn-add-shot">+ 新增分镜</button>
+          <select id="filter-tier" class="select-input compact">
+            <option value="ALL">全部级别 (All Tiers)</option>
+            <option value="S">只看 S级 (Cloud Flagship)</option>
+            <option value="A">只看 A级 (Colab / LipSync)</option>
+            <option value="B">只看 B级 (Local ComfyUI)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="shots-grid" class="shots-grid"></div>
+    </section>
+
+    <!-- Tab 2: Character Asset Library -->
+    <section id="tab-characters" class="tab-panel">
+      <div class="section-header">
+        <div>
+          <h2>统一角色资产圣经 (Character Consistency Bible)</h2>
+          <p class="muted">集中管理角色主参考图、中英文固定锁脸锚定词与音色设定，供云端视频模型、本机 ComfyUI FaceID 与 TTS 跨镜复用。</p>
+        </div>
+        <button class="btn btn-primary" id="btn-add-char">+ 新增角色卡</button>
+      </div>
+      <div id="characters-grid" class="characters-grid"></div>
+    </section>
+
+    <!-- Tab 3: Assemble, QA & Publish Queue -->
+    <section id="tab-deliver" class="tab-panel">
+      <div class="deliver-grid">
+        <div class="card">
+          <h3>9:16 成片预览与发布元数据</h3>
+          <div class="preview-layout">
+            <div class="phone-frame">
+              <video id="master-video" controls playsinline preload="metadata"></video>
+              <div id="master-video-empty" class="empty-box">点击「3. 本地 FFmpeg 一键合片 + 质检」即可由关键帧或视频片段自动渲染 1080×1920 竖屏成片</div>
+            </div>
+            <div class="douyin-meta">
+              <label>剧集发布标题
+                <input id="dy-title" type="text" class="text-input" />
+              </label>
+              <label>发布正文文案
+                <textarea id="dy-caption" rows="5" class="text-input"></textarea>
+              </label>
+              <label>话题标签（空格分隔）
+                <input id="dy-tags" type="text" class="text-input" />
+              </label>
+              <div class="row-actions">
+                <button class="btn btn-primary" id="btn-save-douyin">保存发布文案</button>
+                <button class="btn btn-muse" id="btn-export-muse-2">打包推送至待发交接箱</button>
+              </div>
+              <div id="qa-summary" class="qa-box"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>实时 FFmpeg 渲染日志 &amp; 3×3 自动抽帧接触表</h3>
+          <pre id="job-log" class="log-console">等待运行合片质检任务...</pre>
+          <div id="qa-sheet-wrap" class="qa-sheet-wrap hidden">
+            <h4>自动抽帧质检九宫格 (3×3 Contact Sheet)</h4>
+            <img id="qa-sheet-img" alt="QA Contact Sheet" />
+          </div>
+          <div class="queue-section">
+            <h4>待发审片交接箱 (<code>_publish_queue/</code>)</h4>
+            <div id="publish-queue-list" class="queue-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 4: Playbooks & LAN Mobile Entry -->
+    <section id="tab-playbooks" class="tab-panel">
+      <div class="deliver-grid">
+        <div class="card">
+          <h3>多智能体协同指令模板 (Agent Playbooks)</h3>
+          <div id="playbooks-list" class="playbooks-list"></div>
+        </div>
+        <div class="card">
+          <h3>本地扩展选题箱 (<code>_inbox_dot/</code>)</h3>
+          <p class="muted">放入此目录的 .md / .json 剧本初稿会自动在此列出。</p>
+          <div id="dot-inbox-list" class="queue-list"></div>
+          <div class="divider"></div>
+          <h3>局域网手机审片直连地址 (LAN Preview URLs)</h3>
+          <div id="lan-urls-box" class="lan-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <footer style="margin-top:28px;padding-top:16px;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:12px;color:var(--muted);">
+      <span><strong>HybridCut Studio</strong> · MIT Open-Source AI Short-Drama Hybrid-Compute Hub</span>
+      <span>生态姊妹项目 Sister Project: <a href="https://github.com/guox3968-wq/FrameLock-Studio" target="_blank">FrameLock Studio (真人锁脸五官 AB 审片与提示词 Diff 工作台) ↗</a></span>
+    </footer>
+  </div>
+
+  <!-- Modal: New Project -->
+  <div id="modal-new-project" class="modal hidden">
+    <div class="modal-card">
+      <h3>新建 AIGC 短剧工程</h3>
+      <label>短剧标题
+        <input id="np-title" type="text" class="text-input" placeholder="例如：雨夜霓虹咖啡馆 · 30秒悬疑反转" />
+      </label>
+      <label>系列 / 题材
+        <input id="np-series" type="text" class="text-input" value="9:16 竖屏悬疑反转短剧" />
+      </label>
+      <label>初始分镜数量（自动按 S/A/B 省额度黄金配比分配）
+        <input id="np-shots" type="number" min="1" max="20" value="6" class="text-input" />
+      </label>
+      <label>全局画面风格英文锚定词
+        <textarea id="np-style" rows="3" class="text-input">Photorealistic cinematic film still, vertical 9:16 framing, natural handheld aesthetics, crisp textures, no text, no watermark.</textarea>
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-close="modal-new-project">取消</button>
+        <button class="btn btn-primary" id="btn-create-project-confirm">创建并打开</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Settings -->
+  <div id="modal-settings" class="modal hidden">
+    <div class="modal-card">
+      <h3>算力与云端额度配置</h3>
+      <label>本机 ComfyUI API 地址
+        <input id="cfg-comfy-url" type="text" class="text-input" placeholder="http://127.0.0.1:8188" />
+      </label>
+      <label>云盘本地同步根目录（选填，留空则仅保存在本地仓库）
+        <input id="cfg-drive-root" type="text" class="text-input" placeholder="例如 D:\GoogleDrive" />
+      </label>
+      <label>云盘共享中枢子目录名
+        <input id="cfg-drive-subdir" type="text" class="text-input" value="AIGC_Hub" />
+      </label>
+      <div class="two-col">
+        <label>月度云端视频总额度
+          <input id="cfg-flow-monthly" type="number" class="text-input" />
+        </label>
+        <label>Fast 模式单镜消耗
+          <input id="cfg-flow-fast" type="number" class="text-input" />
+        </label>
+      </div>
+      <div class="two-col">
+        <label>Quality 模式单镜消耗
+          <input id="cfg-flow-quality" type="number" class="text-input" />
+        </label>
+        <label>单集建议 S 级上限
+          <input id="cfg-flow-maxs" type="number" class="text-input" />
+        </label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-close="modal-settings">关闭</button>
+        <button class="btn btn-primary" id="btn-save-settings">保存配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Add Character -->
+  <div id="modal-new-char" class="modal hidden">
+    <div class="modal-card">
+      <h3>新增角色定妆卡</h3>
+      <label>角色名称
+        <input id="nc-name" type="text" class="text-input" placeholder="例如：林微 · Lin Wei" />
+      </label>
+      <label>所属题材/系列
+        <input id="nc-series" type="text" class="text-input" placeholder="例如：都市赛博悬疑" />
+      </label>
+      <label>中文外观锚定词
+        <textarea id="nc-zh" rows="2" class="text-input" placeholder="固定发型、五官、服装、配饰与神态描述"></textarea>
+      </label>
+      <label>英文锁脸/造型 Prompt
+        <textarea id="nc-en" rows="3" class="text-input" placeholder="Consistent character description in English..."></textarea>
+      </label>
+      <label>配音音色设定（供 TTS 引擎使用）
+        <input id="nc-voice" type="text" class="text-input" placeholder="例如：冷静克制青年女声" />
+      </label>
+      <label>主参考图相对路径（位于本工程目录下）
+        <input id="nc-ref" type="text" class="text-input" placeholder="例如：assets/refs/linwei_anchor.jpg" />
+      </label>
+      <div class="modal-actions">
+        <button class="btn btn-ghost" data-close="modal-new-char">取消</button>
+        <button class="btn btn-primary" id="btn-save-char">保存角色</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/app.js?v=120"></script>
+</body>
+</html>

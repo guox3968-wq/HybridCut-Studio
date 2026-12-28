@@ -1,0 +1,26 @@
+{
+  "name": "hybridcut-studio",
+  "version": "1.2.0",
+  "description": "Zero-dependency hybrid-compute 9:16 AI short-drama storyboard router, ComfyUI FaceID keyframe generator, and automated FFmpeg QA assembly studio.",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "aigc",
+    "ai-short-drama",
+    "storyboard",
+    "comfyui",
+    "veo",
+    "ffmpeg",
+    "ai-video",
+    "character-consistency",
+    "video-studio"
+  ],
+  "author": "guox3968-wq",
+  "license": "MIT"
+}

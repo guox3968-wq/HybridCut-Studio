@@ -1,0 +1,18 @@
+{
+  "updatedAt": "2026-12-28T12:00:00Z",
+  "characters": [
+    {
+      "id": "linwei_detective",
+      "name": "林微 · Lin Wei (Cyber-Noir Investigator)",
+      "series": "都市雨夜悬疑短剧",
+      "role": "女主 / 22岁近未来调查员 / 干练层次短发 + 银色耳骨夹",
+      "anchorZh": "22岁东亚女性调查员：干练层次感深黑齐耳短发配整齐微分刘海，左耳佩戴一枚冷银色极简耳骨夹，炭灰高领风衣或暗酒红皮夹克，五官清冷立体、眼神沉静专注，真实电影胶片肤质纹理，无过度磨皮网红感",
+      "anchorEn": "Consistent 22-year-old East Asian female investigator named Lin Wei, short layered jet-black bob haircut with neat dark bangs, minimalist silver ear cuff on left ear, calm focused dark eyes, authentic natural skin micro-texture, subtle film grain, wearing charcoal high-collar trench coat or burgundy leather jacket, cinematic 35mm photography.",
+      "voiceProfile": "冷静克制青年女声，语速中等偏稳，低沉微沙哑悬疑旁白感",
+      "primaryRef": "assets/refs/linwei_anchor.jpg",
+      "refs": [
+        "assets/refs/linwei_anchor.jpg"
+      ]
+    }
+  ]
+}

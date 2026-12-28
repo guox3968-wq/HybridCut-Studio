@@ -1,0 +1,146 @@
+{
+  "id": "neon_rain_reversal_demo",
+  "title": "雨夜霓虹咖啡馆 · 15秒悬疑反转样片 (Demo)",
+  "series": "都市雨夜悬疑短剧",
+  "aspectRatio": "9:16",
+  "resolution": "1080x1920",
+  "fps": 24,
+  "targetDurationSec": 15,
+  "status": "in_production",
+  "createdAt": "2026-12-28T10:00:00Z",
+  "updatedAt": "2026-12-28T13:11:16.830Z",
+  "characterIds": [
+    "linwei_detective"
+  ],
+  "stylePrompt": "Photorealistic neo-noir vertical 9:16 cinema frame, rain-soaked neon reflections, 35mm anamorphic depth of field, authentic skin texture, no text, no watermark.",
+  "douyin": {
+    "title": "杯底写着别回头，可玻璃倒影里的人已经举起了相机",
+    "caption": "混合算力S/A/B三级分流演示工程：全片15秒仅用1镜云端S级高光，其余由Colab配音口型与本地GPU关键帧完成。",
+    "hashtags": [
+      "#AIGC短剧",
+      "#悬疑反转",
+      "#HybridCut",
+      "#AI视频工作流"
+    ],
+    "coverPath": "projects/neon_rain_reversal_demo/keyframes/S01_start.jpg",
+    "masterVideoPath": "projects/neon_rain_reversal_demo/exports/neon_rain_reversal_demo_1080p.mp4",
+    "mobilePreviewPath": "projects/neon_rain_reversal_demo/exports/neon_rain_reversal_demo_mobile.mp4"
+  },
+  "shots": [
+    {
+      "id": "S01",
+      "order": 1,
+      "title": "前3秒黄金钩子 · 窗边抬眸",
+      "timeRange": "0-4s",
+      "durationSec": 4,
+      "tier": "S",
+      "engine": "flow_veo",
+      "flowMode": "fast",
+      "status": "pass",
+      "characters": [
+        "linwei_detective"
+      ],
+      "camera": "近景微推 · 浅景深雨滴前景",
+      "visualZh": "雨夜霓虹咖啡馆窗边，林微端起白瓷杯，目光突然凝住看向杯垫下的字条。",
+      "promptEn": "Close-up through rain-streaked glass of Lin Wei in burgundy leather jacket at a neon night cafe table, lifting a ceramic cup and freezing as she spots a folded note, subtle handheld breathing motion.",
+      "dialogueSpeaker": "林微",
+      "dialogue": "杯底压着一张还没干透的纸条。",
+      "subtitle": "千万别回头看窗外！",
+      "sfx": "雨滴敲窗 + 低频心跳重音",
+      "keyframePath": "projects/neon_rain_reversal_demo/keyframes/S01_start.jpg",
+      "endKeyframePath": "",
+      "videoClipPath": "",
+      "audioPath": "",
+      "notes": "仅此镜使用云端S级 Fast 模式（20额度）"
+    },
+    {
+      "id": "S02",
+      "order": 2,
+      "title": "近景心声对白 · 眼神微颤",
+      "timeRange": "4-9s",
+      "durationSec": 5,
+      "tier": "A",
+      "engine": "colab_lipsync",
+      "flowMode": "none",
+      "status": "pass",
+      "characters": [
+        "linwei_detective"
+      ],
+      "camera": "特写固定机位",
+      "visualZh": "林微不动声色地借着玻璃反光观察身后街角，轻声念出纸条上的时间。",
+      "promptEn": "Tight vertical portrait of Lin Wei, silver ear cuff catching warm tungsten light, eyes subtly shifting toward the glass reflection without turning her head.",
+      "dialogueSpeaker": "林微",
+      "dialogue": "上面写的落款时间……竟然是五分钟之后。",
+      "subtitle": "落款时间：5分钟后？",
+      "sfx": "钟表秒针滴答声",
+      "keyframePath": "projects/neon_rain_reversal_demo/keyframes/S02_start.jpg",
+      "endKeyframePath": "",
+      "videoClipPath": "",
+      "audioPath": "",
+      "notes": "路由至 A级 Colab TTS + 对口型（0 云视频额度）"
+    },
+    {
+      "id": "S03",
+      "order": 3,
+      "title": "结尾定格反转 · 倒影身份揭晓",
+      "timeRange": "9-15s",
+      "durationSec": 6,
+      "tier": "B",
+      "engine": "local_motion",
+      "flowMode": "none",
+      "status": "review",
+      "characters": [
+        "linwei_detective"
+      ],
+      "camera": "本地 Ken Burns 缓慢推近耳骨夹与倒影",
+      "visualZh": "镜头推向玻璃窗反光，街对面撑黑伞的人耳廓上闪过一模一样的冷银色耳骨夹。",
+      "promptEn": "Macro dramatic reflection on wet cafe glass revealing a silhouette across the street wearing the exact same silver ear cuff under neon cyan rain.",
+      "dialogueSpeaker": "林微",
+      "dialogue": "原来站在雨里提醒我的人，一直是我自己。",
+      "subtitle": "雨里的人，戴着同一枚耳骨夹",
+      "sfx": "雷声骤停 + 余音留白",
+      "keyframePath": "projects/neon_rain_reversal_demo/keyframes/S03_start.jpg",
+      "endKeyframePath": "",
+      "videoClipPath": "",
+      "audioPath": "",
+      "notes": "路由至 B级本机 ComfyUI + FFmpeg 动态推镜（0 额度）"
+    }
+  ],
+  "lastQaReport": {
+    "checkedAt": "2026-12-28T13:11:16.827Z",
+    "projectId": "neon_rain_reversal_demo",
+    "durationSec": 15.04,
+    "sizeMB": 6.34,
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1080,
+        "height": 1920,
+        "pix_fmt": "yuv420p",
+        "r_frame_rate": "24/1"
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 2,
+        "r_frame_rate": "0/0"
+      }
+    ],
+    "loudness": "I:         -70.0 LUFS",
+    "blackDetectCount": 0,
+    "freezeDetectCount": 1,
+    "blackEvents": [],
+    "freezeEvents": [
+      "freeze_start: 13.583333"
+    ],
+    "outputs": {
+      "masterVideo": "projects/neon_rain_reversal_demo/exports/neon_rain_reversal_demo_1080p.mp4",
+      "cleanMaster": "projects/neon_rain_reversal_demo/exports/neon_rain_reversal_demo_clean.mp4",
+      "mobilePreview": "projects/neon_rain_reversal_demo/exports/neon_rain_reversal_demo_mobile.mp4",
+      "subtitlesAss": "projects/neon_rain_reversal_demo/exports/neon_rain_reversal_demo_subtitles.ass",
+      "qaSheet": "projects/neon_rain_reversal_demo/exports/neon_rain_reversal_demo_qa_sheet.jpg"
+    }
+  }
+}
